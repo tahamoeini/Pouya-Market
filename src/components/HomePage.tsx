@@ -1,5 +1,18 @@
 import Image from "next/image";
-import { ArrowLeft, ArrowUpLeft, ChevronDown, MapPin, Phone, Store } from "lucide-react";
+import {
+  ArrowLeft,
+  ChevronDown,
+  Instagram,
+  MessageCircle,
+  Phone,
+  Search,
+  Send,
+  ShoppingBag,
+  ShoppingCart,
+  Store,
+  type LucideIcon,
+  MapPin,
+} from "lucide-react";
 import { previewModeEnabled, publishedBranches } from "@/data/branches";
 import { destinations, type Destination } from "@/data/platforms";
 import { destinationFixtures } from "@/data/preview-fixtures";
@@ -138,12 +151,19 @@ export function HomePage() {
               </div>
               <div className="platform-grid">
                 {shoppingDestinations.map((destination) => (
-                  <a className="platform-card" href={destination.url} key={destination.id}>
-                    <span className={`platform-mark ${destination.platform}`}>
-                      <bdi>{destination.name}</bdi>
+                  <a
+                    className={`channel-card channel-card-shopping channel-brand-${destination.platform}`}
+                    href={destination.url}
+                    key={destination.id}
+                  >
+                    <span className="channel-card-top">
+                      <ChannelBrandMark channelId={destination.platform} />
+                      <span className="channel-card-copy">
+                        <bdi className="channel-card-title">{destination.name}</bdi>
+                        <span className="channel-card-description">{destination.description}</span>
+                      </span>
                     </span>
-                    <span className="platform-description">{destination.description}</span>
-                    <span className="platform-link">
+                    <span className="channel-card-action">
                       {destination.action}<ArrowLeft size={17} aria-hidden="true" />
                     </span>
                   </a>
@@ -168,9 +188,19 @@ export function HomePage() {
               </div>
               <div className="social-list">
                 {socialDestinations.map((destination) => (
-                  <a className="social-card" href={destination.url} key={destination.id}>
-                    <span>{destination.name}</span>
-                    <ArrowUpLeft size={20} aria-hidden="true" />
+                  <a
+                    className={`channel-card channel-card-social channel-brand-${destination.platform}`}
+                    href={destination.url}
+                    key={destination.id}
+                  >
+                    <span className="channel-card-top">
+                      <ChannelBrandMark channelId={destination.platform} />
+                      <span className="channel-card-copy">
+                        <bdi className="channel-card-title">{destination.name}</bdi>
+                        <span className="channel-card-description">{destination.description}</span>
+                      </span>
+                    </span>
+                    <span className="channel-card-action">رفتن به کانال<ArrowLeft size={16} aria-hidden="true" /></span>
                   </a>
                 ))}
                 {socialPlaceholders.map((channel) => (
@@ -246,10 +276,41 @@ function PlaceholderChannelCard({
   social?: boolean;
 }) {
   return (
-    <article className={social ? "social-card social-card-placeholder" : "platform-card platform-card-placeholder"}>
-      <span className={social ? "placeholder-channel-name" : "platform-mark"}>{channel.name}</span>
-      <span className="placeholder-channel-id">شناسهٔ موقت: <bdi>{channel.identifier}</bdi></span>
-      <span className="placeholder-channel-status">پیوند نمونه · تا دریافت نشانی رسمی غیرفعال</span>
+    <article className={`channel-card channel-card-${social ? "social" : "shopping"} channel-card-placeholder channel-brand-${channel.id}`}>
+      <span className="channel-card-top">
+        <ChannelBrandMark channelId={channel.id} />
+        <span className="channel-card-copy">
+          <bdi className="channel-card-title">{channel.name}</bdi>
+          <span className="channel-card-description">
+            {social ? "راه ارتباطی فروشگاه‌های پویا" : "فروش آنلاین کالاهای فروشگاه‌های پویا"}
+          </span>
+        </span>
+      </span>
+      <span className="channel-card-placeholder-meta">
+        <span className="channel-card-identifier">شناسهٔ نمایشی: <bdi>{channel.identifier}</bdi></span>
+        <span className="channel-card-status"><span aria-hidden="true" />پیوند رسمی هنوز ثبت نشده</span>
+      </span>
     </article>
+  );
+}
+
+const channelIcons: Record<string, LucideIcon> = {
+  snapp: ShoppingBag,
+  digikala: ShoppingCart,
+  tapsi: Store,
+  torob: Search,
+  instagram: Instagram,
+  bale: MessageCircle,
+  telegram: Send,
+  whatsapp: Phone,
+};
+
+function ChannelBrandMark({ channelId }: { channelId: string }) {
+  const Icon = channelIcons[channelId] ?? Store;
+
+  return (
+    <span className="channel-brand-mark" aria-hidden="true">
+      <Icon size={22} strokeWidth={2.2} />
+    </span>
   );
 }

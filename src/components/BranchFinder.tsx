@@ -7,6 +7,7 @@ import { categories } from "@/data/categories";
 import type { Branch } from "@/data/branches";
 import type { Destination } from "@/data/platforms";
 import { isMapDestination, isShoppingDestination, isSocialDestination } from "@/lib/destinations";
+import { buildBranchMapLinks } from "@/lib/map-links";
 import {
   BRANCH_FILTERS_CHANGE_EVENT,
   clearBranchFilterSearch,
@@ -62,7 +63,7 @@ export function BranchFinder({
             <span className="section-kicker">همهٔ شعب در تهران</span>
             <h2 id="stores-title">نشانی شعب <span>پویا</span></h2>
           </div>
-          <p>برای مراجعهٔ حضوری، نشانی و دسته‌های عرضه‌شده در هر شعبه را بررسی کنید.</p>
+          <p>نشانی هر شعبه را در نشان یا Google Maps جست‌وجو کنید؛ ممکن است نقشه چند نتیجهٔ پیشنهادی نشان دهد.</p>
         </div>
 
         <div className="store-filters">
@@ -97,7 +98,14 @@ export function BranchFinder({
               const branchDestinations = destinations.filter(
                 (destination) => destination.scope === "branch" && destination.scopeId === branch.id,
               );
-              const mapLinks = branchDestinations.filter(isMapDestination);
+              const verifiedMapLinks = branchDestinations.filter(isMapDestination);
+              const searchMapLinks = buildBranchMapLinks(branch).map(
+                (searchLink) => verifiedMapLinks.find(({ platform }) => platform === searchLink.platform) ?? searchLink,
+              );
+              const otherMapLinks = verifiedMapLinks.filter(
+                ({ platform }) => platform !== "neshan" && platform !== "google-maps",
+              );
+              const mapLinks = [...searchMapLinks, ...otherMapLinks];
               const shoppingLinks = branchDestinations.filter(isShoppingDestination);
               const socialLinks = branchDestinations.filter(isSocialDestination);
               const branchLinks = [...mapLinks, ...shoppingLinks, ...socialLinks];
@@ -144,7 +152,15 @@ export function BranchFinder({
                   {branchLinks.length > 0 && (
                     <div className="branch-links">
                       {branchLinks.map((destination) => (
-                        <a href={destination.url} key={destination.id}>
+                        <a
+                          className={`branch-link${isMapDestination(destination) ? ` branch-link-${destination.platform}` : ""}`}
+                          href={destination.url}
+                          key={destination.id}
+                          aria-label={isMapDestination(destination)
+                            ? `${destination.action} ${destination.name} برای ${branch.name}`
+                            : undefined}
+                        >
+                          {isMapDestination(destination) && <MapPin size={15} aria-hidden="true" />}
                           {destination.action}{" "}<bdi>{destination.name}</bdi><ArrowLeft size={15} aria-hidden="true" />
                         </a>
                       ))}
