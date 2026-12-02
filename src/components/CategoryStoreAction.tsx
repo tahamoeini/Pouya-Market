@@ -22,9 +22,9 @@ export function CategoryStoreAction({ categoryId, categoryTitle }: { categoryId:
       className="category-action"
       href="#stores"
       onClick={handleClick}
-      aria-label={`مشاهدهٔ شعب عرضه‌کنندهٔ ${categoryTitle}`}
+      aria-label={`دیدن نشانی شعبی که دستهٔ ${categoryTitle} را عرضه می‌کنند`}
     >
-      مشاهدهٔ شعب عرضه‌کننده <ArrowLeft size={16} aria-hidden="true" />
+      دیدن نشانی شعب این دسته <ArrowLeft size={16} aria-hidden="true" />
     </a>
   );
 }

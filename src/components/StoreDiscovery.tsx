@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { categories } from "@/data/categories";
 import type { Branch } from "@/data/branches";
@@ -23,14 +24,15 @@ export function StoreDiscovery({
         <div className="page-wrap">
           <div className="section-heading">
             <div>
-              <span className="section-kicker">دنیای انتخاب‌های پویا</span>
-              <h2 id="categories-title">از هرچه نیاز دارید، <span>یک شروع</span></h2>
+              <span className="section-kicker">محصولات فروشگاه‌های پویا</span>
+              <h2 id="categories-title">دسته‌های <span>کالا</span></h2>
             </div>
-            <p>دسته‌های متنوع فروشگاه‌های پویا را ببینید و با دنیای هرکدام آشنا شوید.</p>
+            <p>دستهٔ موردنظرتان را انتخاب کنید؛ نشانی شعبه‌های مرتبط در پایین همین صفحه آمده است.</p>
           </div>
           <div className="category-grid">
             {categories.map((category, index) => {
               const Icon = category.icon;
+              const isFeatured = index === 0 || index === 4;
               const categoryDestinations = destinations.filter(
                 (destination) => destination.scope === "category" && destination.scopeId === category.id,
               );
@@ -38,34 +40,45 @@ export function StoreDiscovery({
 
               return (
                 <article
-                  className={`category-card ${categoryPalette[index % categoryPalette.length]}${index === 0 || index === 4 ? " category-featured" : ""}`}
+                  className={`category-card ${categoryPalette[index % categoryPalette.length]}${isFeatured ? " category-featured" : ""}`}
+                  id={`category-${category.id}`}
                   key={category.id}
                 >
-                  <div className="category-card-top">
-                    <span className="category-icon"><Icon size={23} strokeWidth={1.7} aria-hidden="true" /></span>
+                  <div className="category-image-wrap">
+                    <Image
+                      src={category.image.src}
+                      alt={category.image.alt}
+                      fill
+                      sizes={isFeatured
+                        ? "(max-width: 479px) calc(100vw - 32px), (max-width: 1023px) 50vw, 600px"
+                        : "(max-width: 479px) calc(100vw - 32px), (max-width: 1023px) 50vw, 300px"}
+                      className="category-image"
+                    />
                     <span className="category-index" aria-hidden="true">
                       {persianIndexFormatter.format(index + 1)}
                     </span>
+                    <span className="category-icon"><Icon size={21} strokeWidth={1.8} aria-hidden="true" /></span>
                   </div>
-                  <div className="category-copy">
-                    <h3>{category.title}</h3>
-                    <p>{category.description}</p>
-                  </div>
-                  {(hasBranch || categoryDestinations.length > 0) && (
-                    <div className="category-actions">
-                      {hasBranch && (
-                        <CategoryStoreAction categoryId={category.id} categoryTitle={category.title} />
-                      )}
-                      {categoryDestinations.map((destination) => (
-                        <a className="category-destination" href={destination.url} key={destination.id}>
-                          <span>{destination.action}</span>
-                          <bdi>{destination.name}</bdi>
-                          <ArrowLeft size={15} aria-hidden="true" />
-                        </a>
-                      ))}
+                  <div className="category-card-content">
+                    <div className="category-copy">
+                      <h3>{category.title}</h3>
+                      <p>{category.description}</p>
                     </div>
-                  )}
-                  <span className="category-orbit" aria-hidden="true" />
+                    {(hasBranch || categoryDestinations.length > 0) && (
+                      <div className="category-actions">
+                        {hasBranch && (
+                          <CategoryStoreAction categoryId={category.id} categoryTitle={category.title} />
+                        )}
+                        {categoryDestinations.map((destination) => (
+                          <a className="category-destination" href={destination.url} key={destination.id}>
+                            <span>{destination.action}</span>
+                            <bdi>{destination.name}</bdi>
+                            <ArrowLeft size={15} aria-hidden="true" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 </article>
               );
             })}

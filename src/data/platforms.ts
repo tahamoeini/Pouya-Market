@@ -1,9 +1,12 @@
 export type DestinationPlatform =
   | "digikala"
   | "snapp"
+  | "tapsi"
+  | "torob"
   | "instagram"
   | "telegram"
   | "bale"
+  | "whatsapp"
   | "neshan"
   | "balad"
   | "google-maps";

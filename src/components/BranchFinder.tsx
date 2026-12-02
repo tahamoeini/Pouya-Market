@@ -59,10 +59,10 @@ export function BranchFinder({
       <div className="page-wrap">
         <div className="section-heading stores-heading">
           <div>
-            <span className="section-kicker">نزدیک‌تر از آنچه فکر می‌کنید</span>
-            <h2 id="stores-title">شعب <span>فروشگاه‌های پویا</span></h2>
+            <span className="section-kicker">همهٔ شعب در تهران</span>
+            <h2 id="stores-title">نشانی شعب <span>پویا</span></h2>
           </div>
-          <p>شعبهٔ موردنظر را پیدا کنید و برای جزئیات مراجعه، مسیر دسترسی را ببینید.</p>
+          <p>برای مراجعهٔ حضوری، نشانی و دسته‌های عرضه‌شده در هر شعبه را بررسی کنید.</p>
         </div>
 
         <div className="store-filters">

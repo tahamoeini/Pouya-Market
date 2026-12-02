@@ -3,9 +3,12 @@ import type { DestinationPlatform } from "@/data/platforms";
 const approvedHosts: Record<DestinationPlatform, readonly string[]> = {
   digikala: ["digikala.com"],
   snapp: ["snapp.market", "snappfood.ir"],
+  tapsi: ["tapsi.ir", "tapsi.cab"],
+  torob: ["torob.com"],
   instagram: ["instagram.com"],
   telegram: ["t.me", "telegram.me"],
   bale: ["bale.ai"],
+  whatsapp: ["wa.me"],
   neshan: ["neshan.org"],
   balad: ["balad.ir"],
   "google-maps": ["google.com", "maps.app.goo.gl"],

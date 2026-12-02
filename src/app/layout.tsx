@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: pageTitle,
     description: pageDescription,
-    images: [{ url: "/images/pouya-editorial-still-life.webp", width: 1536, height: 1024, alt: "چیدمانی از دسته‌های محصولات فروشگاه‌های پویا" }],
+    images: [{ url: site.heroImage.src, width: site.heroImage.width, height: site.heroImage.height, alt: site.heroImage.alt }],
   },
-  twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription, images: ["/images/pouya-editorial-still-life.webp"] },
+  twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription, images: [site.heroImage.src] },
   icons: { icon: "/brand/pouya-logo.png", apple: "/brand/pouya-logo.png" },
   robots: { index: true, follow: true },
 };
