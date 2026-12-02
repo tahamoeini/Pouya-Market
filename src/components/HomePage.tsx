@@ -184,7 +184,7 @@ export function HomePage() {
                   <span className="section-kicker">خبرها و راه‌های ارتباطی</span>
                   <h2 id="channels-title">شبکه‌های <span>اجتماعی پویا</span></h2>
                 </div>
-                <p>شناسه‌های موقت با عنوان «نمونه» مشخص شده‌اند و تا ثبت آدرس رسمی، پیوندی به حسابی بیرونی ندارند.</p>
+                <p>شناسهٔ «pouya.market» فعلاً نمایشی است؛ تا دریافت پیوند رسمی، این کارت‌ها به حساب بیرونی نمی‌روند.</p>
               </div>
               <div className="social-list">
                 {socialDestinations.map((destination) => (
