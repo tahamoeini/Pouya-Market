@@ -1,17 +1,11 @@
 import Image from "next/image";
 import {
   ArrowLeft,
+  ArrowUpLeft,
   ChevronDown,
-  Instagram,
-  MessageCircle,
   Phone,
-  Search,
-  Send,
-  ShoppingBag,
-  ShoppingCart,
-  Store,
-  type LucideIcon,
   MapPin,
+  Store,
 } from "lucide-react";
 import { previewModeEnabled, publishedBranches } from "@/data/branches";
 import { destinations, type Destination } from "@/data/platforms";
@@ -294,23 +288,21 @@ function PlaceholderChannelCard({
   );
 }
 
-const channelIcons: Record<string, LucideIcon> = {
-  snapp: ShoppingBag,
-  digikala: ShoppingCart,
-  tapsi: Store,
-  torob: Search,
-  instagram: Instagram,
-  bale: MessageCircle,
-  telegram: Send,
-  whatsapp: Phone,
+const channelWordmarks: Record<string, string> = {
+  snapp: "Snapp",
+  digikala: "digikala",
+  tapsi: "تپسی",
+  torob: "ترب",
+  instagram: "Instagram",
+  bale: "بله",
+  telegram: "Telegram",
+  whatsapp: "WhatsApp",
 };
 
 function ChannelBrandMark({ channelId }: { channelId: string }) {
-  const Icon = channelIcons[channelId] ?? Store;
+  const wordmark = channelWordmarks[channelId] ?? channelId;
 
   return (
-    <span className="channel-brand-mark" aria-hidden="true">
-      <Icon size={22} strokeWidth={2.2} />
-    </span>
+    <bdi className={`channel-brand-mark channel-brand-mark-${channelId}`} aria-hidden="true">{wordmark}</bdi>
   );
 }

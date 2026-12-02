@@ -160,7 +160,7 @@ img { max-width: 100%; }
 .channel-card-shopping { min-height: 222px; }.channel-card-social { min-height: 186px; padding: 18px; }
 .channel-card-placeholder { cursor: default; }
 .channel-card-top { display: flex; min-width: 0; align-items: flex-start; gap: 13px; }
-.channel-brand-mark { display: grid; width: 49px; height: 49px; flex: 0 0 auto; place-items: center; border: 1px solid color-mix(in srgb, var(--channel-tone) 16%, transparent); border-radius: 16px; color: #fff; background: var(--channel-tone); box-shadow: 0 8px 18px color-mix(in srgb, var(--channel-tone) 18%, transparent); }
+.channel-brand-mark { display: inline-flex; min-width: 64px; height: 42px; flex: 0 0 auto; align-items: center; justify-content: center; padding-inline: 10px; border: 1px solid color-mix(in srgb, var(--channel-tone) 14%, var(--line)); border-radius: 12px; color: var(--channel-tone); background: color-mix(in srgb, var(--channel-tone) 8%, var(--surface)); font-family: Arial, sans-serif; font-size: 12px; font-weight: 850; line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
 .channel-card-copy { display: flex; min-width: 0; flex-direction: column; gap: 5px; padding-block-start: 1px; }
 .channel-card-title { color: var(--ink); font-size: 15px; font-weight: 760; line-height: 1.55; }
 .channel-card-description { color: var(--muted); font-size: 11px; line-height: 1.8; }
@@ -171,17 +171,22 @@ img { max-width: 100%; }
 .channel-card-identifier { color: var(--muted); font-size: 10px; }
 .channel-card-status { display: inline-flex; min-height: 31px; align-items: center; gap: 7px; padding: 4px 9px; border-radius: 20px; color: var(--soft); background: var(--surface-muted); font-size: 10px; font-weight: 650; line-height: 1.5; }
 .channel-card-status > span { width: 6px; height: 6px; border-radius: 50%; background: #899a98; }
-.channel-brand-snapp { --channel-tone: #008f5a; }
-.channel-brand-digikala { --channel-tone: #e5324b; }
-.channel-brand-tapsi { --channel-tone: #27292d; }
-.channel-brand-torob { --channel-tone: #7448dc; }
-.channel-brand-instagram { --channel-tone: #c13584; }
-.channel-brand-instagram .channel-brand-mark { background: linear-gradient(145deg, #feda75 0%, #fa7e1e 33%, #d62976 65%, #4f5bd5 100%); }
-.channel-brand-bale { --channel-tone: #147cce; }
-.channel-brand-telegram { --channel-tone: #229ed9; }
-.channel-brand-whatsapp { --channel-tone: #168b46; }
-:root[data-theme="dark"] .channel-brand-tapsi { --channel-tone: #f0bf48; }
-:root[data-theme="dark"] .channel-brand-tapsi .channel-brand-mark { color: #241e0f; background: #f0bf48; }
+.channel-brand-snapp { --channel-tone: #00bf6f; }
+.channel-brand-snapp .channel-brand-mark { color: #008a50; background: #e8fbf2; }
+.channel-brand-digikala { --channel-tone: #ef394e; }
+.channel-brand-digikala .channel-brand-mark { background: #fff0f2; }
+.channel-brand-tapsi { --channel-tone: #ff6a00; }
+.channel-brand-tapsi .channel-brand-mark { border-inline-start: 3px solid #ff6a00; color: #142942; background: #fff3e8; font-family: "Vazirmatn Variable", Vazirmatn, sans-serif; font-size: 14px; letter-spacing: 0; }
+.channel-brand-torob { --channel-tone: #e84437; }
+.channel-brand-torob .channel-brand-mark { background: #fff0ee; font-family: "Vazirmatn Variable", Vazirmatn, sans-serif; font-size: 15px; letter-spacing: 0; }
+.channel-brand-instagram { --channel-tone: #d62976; }
+.channel-brand-instagram .channel-brand-mark { border-color: transparent; color: #fff; background: linear-gradient(135deg, #feda75 0%, #fa7e1e 30%, #d62976 62%, #962fbf 82%, #4f5bd5 100%); }
+.channel-brand-bale { --channel-tone: #1685ee; }
+.channel-brand-bale .channel-brand-mark { color: #fff; background: #1685ee; }
+.channel-brand-telegram { --channel-tone: #26a5e4; }
+.channel-brand-telegram .channel-brand-mark { color: #1687c0; background: #e8f7fd; }
+.channel-brand-whatsapp { --channel-tone: #25d366; }
+.channel-brand-whatsapp .channel-brand-mark { color: #087c39; background: #e9fbef; }
 
 .channels-section { background: var(--surface); }
 .social-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
@@ -265,7 +270,7 @@ img { max-width: 100%; }
   .platform-grid { grid-template-columns: 1fr; }
   .channel-card-social { min-height: 176px; padding: 14px; }
   .channel-card-social .channel-card-top { gap: 9px; }
-  .channel-card-social .channel-brand-mark { width: 40px; height: 40px; border-radius: 13px; }
+  .channel-card-social .channel-brand-mark { min-width: 56px; height: 38px; padding-inline: 7px; border-radius: 11px; font-size: 10px; }
   .channel-card-social .channel-card-title { font-size: 13px; }
   .channel-card-social .channel-card-description { font-size: 10px; }
   .channel-card-social .channel-card-status { font-size: 9px; padding-inline: 7px; }

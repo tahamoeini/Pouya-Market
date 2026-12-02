@@ -9,7 +9,7 @@ const approvedHosts: Record<DestinationPlatform, readonly string[]> = {
   telegram: ["t.me", "telegram.me"],
   bale: ["bale.ai"],
   whatsapp: ["wa.me"],
-  neshan: ["neshan.org"],
+  neshan: ["neshan.org", "nshn.ir"],
   balad: ["balad.ir"],
   "google-maps": ["google.com", "maps.app.goo.gl"],
 };

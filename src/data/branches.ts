@@ -18,7 +18,7 @@ export const branches: Branch[] = [
     id: "central-stationery-toys",
     name: "شعبهٔ مرکزی کودک و نوجوان",
     city: "تهران",
-    address: "خیابان علامه امینی جنوبی، روبه‌روی پارک فتح",
+    address: "بلوار نبرد جنوبی، بهشت آیین، علامه امینی، پلاک ۲۴",
     categoryIds: ["stationery", "toys"],
     status: "published",
   },

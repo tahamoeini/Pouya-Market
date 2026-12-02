@@ -1,5 +1,26 @@
 # راهنمای انتشار روی Cloudflare Pages
 
+## تشخیص خطای `wrangler deploy`
+
+در لاگ ۲ دسامبر ۲۰۲۶، `npm run build` و ساخت صفحه‌های ایستا موفق شده‌اند. شکست پس از آن رخ داده است: دستور `npx wrangler deploy` پروژه را به مسیر انتشار **Workers** برده و تشخیص خودکار Next.js، OpenNext را برای ساخت اپلیکیشن زمان‌اجرا اجرا کرده است. خطای `ENOENT` برای `.next/standalone/.next/server/pages-manifest.json` از همین مرحله است؛ خروجی این مخزن یک سایت ایستا در `out` است و چنین بستهٔ سروری تولید نمی‌کند.
+
+برای تنظیم فعلی پروژه، در داشبورد مسیر **Workers & Pages → Create application → Continue to Pages → Import an existing Git repository** را انتخاب کنید. تنظیم‌های Pages:
+
+- Framework preset: **Next.js (Static HTML Export)**
+- Build command: `npm run build`
+- Build output directory: `out`
+- Production branch: شاخهٔ تولیدی متصل به مخزن
+
+در بخش Build command، `npx wrangler deploy` را وارد نکنید و این مخزن را از مسیر **Workers Builds** منتشر نکنید. `npm run build` خودش اعتبارسنجی محتوا و خروجی کامل استاتیک را تولید می‌کند. مستند Cloudflare نیز برای Next.js Static HTML Export پوشهٔ `out` را به‌عنوان خروجی Pages مشخص می‌کند. [راهنمای رسمی استقرار Next.js ایستا در Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/) · [تنظیمات ساخت Pages](https://developers.cloudflare.com/pages/configuration/build-configuration/)
+
+اگر انتشار دستی با CLI لازم شد، ابتدا `npm run build` را اجرا کنید و سپس پوشهٔ خروجی را به Pages بفرستید:
+
+```powershell
+npx wrangler pages deploy out --project-name pouya-market
+```
+
+این فرمان Pages را هدف می‌گیرد؛ در لاگ فعلی، `npx wrangler deploy` به‌خاطر تنظیم پروژه، فرایند ساخت Worker/OpenNext را اجرا کرده است. Cloudflare مستند فرمان Pages را با قالب `wrangler pages deploy [DIRECTORY]` ارائه می‌کند. [مستند رسمی `wrangler pages deploy`](https://developers.cloudflare.com/workers/wrangler/commands/pages/)
+
 ## تنظیم پروژه
 
 1. مخزن Git را در Cloudflare Pages متصل کنید. شاخهٔ موجود و متصل به `origin` در این checkout برابر `master` است؛ آن را به‌عنوان شاخهٔ تولید تنظیم کنید. اگر مالک می‌خواهد `main` را به کار ببرد، ابتدا شاخهٔ اصلی Git و تنظیم Pages را هماهنگ کند.
