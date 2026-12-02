@@ -9,6 +9,7 @@
     "dev": "next dev",
     "prebuild": "npm run validate:content",
     "build": "next build --webpack --debug",
+    "deploy:worker": "npx wrangler deploy --no-autoconfig --keep-vars",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "validate:content": "tsx scripts/validate-content.ts",
